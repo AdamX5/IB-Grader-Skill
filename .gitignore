@@ -1,0 +1,15 @@
+# Local scratch output from grading runs
+scratch/
+*.council.json
+aggregate.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+__pycache__/
+
+# Criteria read from a student's own IB guide (IB copyright: never commit)
+.claude/skills/ib-grader/criteria/local/*
+!.claude/skills/ib-grader/criteria/local/README.md
