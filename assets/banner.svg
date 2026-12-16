@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="260" viewBox="0 0 880 260" role="img" aria-label="IB Grader: a Claude skill that predicts IB essay grades">
+  <style>
+    text{font-family:Manrope,Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .h{font-size:40px;font-weight:800;fill:#ececef;letter-spacing:-.5px}
+    .s{font-size:17px;font-weight:500;fill:#9d9da6}
+    .p{font-size:14px;font-weight:700}
+    .g{font-size:54px;font-weight:800;fill:#ececef}
+    .l{font-size:13px;font-weight:600;fill:#9d9da6}
+  </style>
+  <rect x="1" y="1" width="878" height="258" rx="24" fill="#111113" stroke="#26262b" stroke-width="2"/>
+  <text x="44" y="84" class="h">IB Grader</text>
+  <text x="44" y="118" class="s">A Claude skill that predicts IB essay grades.</text>
+  <text x="44" y="142" class="s">Seven blind examiners, marking from your own IB guide.</text>
+  <g transform="translate(44,180)">
+    <rect width="108" height="36" rx="18" fill="#5ea8ff" fill-opacity=".14"/><text x="54" y="23" text-anchor="middle" class="p" fill="#5ea8ff">Feedback</text>
+    <rect x="118" width="118" height="36" rx="18" fill="#f0c04a" fill-opacity=".14"/><text x="177" y="23" text-anchor="middle" class="p" fill="#f0c04a">Next steps</text>
+    <rect x="246" width="90" height="36" rx="18" fill="#ef4444" fill-opacity=".16"/><text x="291" y="23" text-anchor="middle" class="p" fill="#f87171">Rubric</text>
+    <rect x="346" width="112" height="36" rx="18" fill="#a78bfa" fill-opacity=".16"/><text x="402" y="23" text-anchor="middle" class="p" fill="#a78bfa">Examiners</text>
+  </g>
+  <g transform="translate(730,124)">
+    <circle r="72" fill="#18181b"/>
+    <circle r="62" fill="none" stroke="#232327" stroke-width="12"/>
+    <circle r="62" fill="none" stroke="#6ed926" stroke-width="12" stroke-linecap="round"
+            stroke-dasharray="331.5 389.6" transform="rotate(-90)"/>
+    <text y="18" text-anchor="middle" class="g">6</text>
+  </g>
+  <text x="730" y="230" text-anchor="middle" class="l">predicted grade</text>
+</svg>

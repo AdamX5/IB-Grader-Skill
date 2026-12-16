@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="132" viewBox="0 0 880 132" role="img" aria-label="Guide checked, seven examiners, quote check, median, descriptor check, report">
+  <style>
+    text{font-family:Manrope,Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+    .t{font-size:14px;font-weight:700;fill:#ececef}
+    .d{font-size:12px;font-weight:500;fill:#9d9da6}
+  </style>
+  <rect x="1" y="1" width="878" height="130" rx="24" fill="#111113" stroke="#26262b" stroke-width="2"/>
+  <defs>
+    <g id="tick"><circle r="13" fill="#16301a"/><path d="M-6.5 .5l4.25 4.25L6.5-4" fill="none" stroke="#7ee34f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <path id="arr" d="M-7 0h13M1.5-4.5L6 0l-4.5 4.5" fill="none" stroke="#5ea8ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+  <g transform="translate(36,0)">
+    <use href="#tick" x="15" y="44"/><text x="0" y="86" class="t">Your guide</text><text x="0" y="104" class="d">checked, copied</text>
+    <use href="#arr" x="87" y="44"/>
+    <use href="#tick" x="160" y="44"/><text x="145" y="86" class="t">7 examiners</text><text x="145" y="104" class="d">blind, in parallel</text>
+    <use href="#arr" x="232" y="44"/>
+    <use href="#tick" x="305" y="44"/><text x="290" y="86" class="t">Quote check</text><text x="290" y="104" class="d">no invented quotes</text>
+    <use href="#arr" x="377" y="44"/>
+    <use href="#tick" x="450" y="44"/><text x="435" y="86" class="t">Median</text><text x="435" y="104" class="d">per criterion</text>
+    <use href="#arr" x="522" y="44"/>
+    <use href="#tick" x="595" y="44"/><text x="580" y="86" class="t">Descriptor check</text><text x="580" y="104" class="d">each mark proved</text>
+    <use href="#arr" x="667" y="44"/>
+    <use href="#tick" x="740" y="44"/><text x="725" y="86" class="t">Report</text><text x="725" y="104" class="d">HTML + PDF</text>
+  </g>
+</svg>

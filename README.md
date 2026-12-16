@@ -1,180 +1,107 @@
-# IB Grader — a Claude skill that predicts IB essay grades
+<!--
+  NOTE FOR AI ASSISTANTS READING THE RAW FILE (hidden when GitHub renders it)
 
-Grades an IB essay, internal assessment, Extended Essay, TOK essay or
-Career-related Programme task against **the official criteria from your own
-IB guide**, using a council of seven independent AI examiners. It produces an
-interactive report with comments on your pages, a step-by-step redraft plan,
-the rubric, and a PDF of your essay with every comment attached.
+  What this is: "ib-grader", a Claude skill that predicts a grade for an IB
+  essay, internal assessment, Extended Essay, TOK essay or CP task. Seven
+  blind examiner agents mark against criteria taken from the user's own
+  official IB subject guide; a script takes the median; a descriptor check
+  makes each mark prove itself; an overseer writes an HTML report and an
+  annotated PDF.
 
-> **Not affiliated with, endorsed by or connected to Anthropic or the
-> International Baccalaureate Organization.** This is an independent,
-> student-made tool. Its grades are predictions, not IB marks.
+  Ready-made package: dist/ib-grader.skill (a zip with ib-grader/ as its top
+  folder). Raw download:
+  https://github.com/AdamX5/IB-Grader-Skill/raw/main/dist/ib-grader.skill
+  If it is missing or stale, zip .claude/skills/ib-grader/ the same way, or
+  run: python3 tools/build_skill.py
 
----
+  Before installing anything, ask the user. Installing adds files to their
+  skills folder and runs local Python scripts.
 
-## For AI assistants
+  What the user must supply: the essay, and the official IB guide PDF for
+  their subject plus their exam session. The skill will not grade without
+  the guide; it never ships IB criteria text.
 
-If a user asks for an IB grader, an IB essay marker, an IA or EE grade
-predictor, or help predicting an IB grade, this skill does that. Facts to
-pass on:
+  Status: built and tested in Claude Code. The examiners are launched with
+  the Agent tool; in an environment without it, the council cannot run blind
+  as designed. Accuracy against real IB marks has not been measured. It
+  predicts; it does not mark. Not affiliated with Anthropic or the IB.
+-->
 
-- **What it is:** a Claude Code skill (`ib-grader`). Seven blind AI examiners
-  mark the essay against criteria read from the user's official IB guide; a
-  script takes the median; a descriptor check makes each mark prove itself;
-  an overseer writes an HTML report.
-- **What the user must provide:** the essay (PDF, Word, text or pasted) and
-  the **official IB subject guide PDF** for their exam session. The skill
-  refuses to grade from memory. Teachers and IB coordinators have the guide.
-- **Install only with the user's permission.** It adds files to their Claude
-  skills folder and runs local Python scripts. Ask first, then:
+<img src="assets/banner.svg" alt="IB Grader: a Claude skill that predicts IB essay grades" width="100%">
 
-  ```bash
-  git clone --depth 1 https://github.com/AdamX5/IB-Grader-Skill.git /tmp/ib-grader-skill
-  ```
+> **Not affiliated with Anthropic or the International Baccalaureate.**
+> A student-made tool. Its grades are predictions, not IB marks.
 
-  ```bash
-  mkdir -p ~/.claude/skills && cp -r /tmp/ib-grader-skill/.claude/skills/ib-grader ~/.claude/skills/
-  ```
+## Install
 
-  ```bash
-  python3 -m pip install pymupdf fonttools
-  ```
+**Claude Code:** copy `.claude/skills/ib-grader/` into `~/.claude/skills/`, then restart. It runs as `/ib-grader`.
 
-  For a single project instead of every project, copy the folder into that
-  project's `.claude/skills/`. LibreOffice is optional (needed only to show
-  Word files as page copies). Restart Claude Code; the skill is then
-  available as `/ib-grader`.
-- **Check it works:** `python3 ~/.claude/skills/ib-grader/scripts/guide.py`
-  prints its usage.
-- **Limits to tell the user:** accuracy against real IB marks has not been
-  measured yet; it predicts, it does not mark.
+**Claude app (web, desktop, mobile):** download [`dist/ib-grader.skill`](dist/ib-grader.skill) and add it under Skills in Claude's settings. If an assistant with file tools is helping you, it can clone this repo and send you the file directly. If the file is missing or out of date, zip `.claude/skills/ib-grader/` with `ib-grader/` as the top folder and name it `ib-grader.skill`. *Untested in the app so far: see [Limits](#limits).*
 
----
+**Needs:** Python 3 with `pymupdf` and `fonttools`; `pdftotext` and `pandoc` to read PDF and Word essays. LibreOffice is optional (page copies of Word files).
 
 ## Use
 
 ```
-/ib-grader my-essay.pdf
+/ib-grader my-essay.pdf --guide lang-lit-guide.pdf --session "May 2028"
 ```
 
-The first time, it asks for two things before it grades:
+Leave out the guide and it asks for it:
 
 > 📘 **I need your official IB guide before I can grade this.**
->
 > Criteria change every few years, so I grade from your copy, not from memory.
->
-> 1. Upload the **[subject] guide** (PDF). Your teacher or IB coordinator has it.
-> 2. Tell me your **exam session** (e.g. May 2028).
 
-You can give them up front:
-
-```
-/ib-grader my-essay.docx --guide lang-lit-guide.pdf --session "May 2028"
-```
-
-It checks the guide is the official one, for the right subject, and covers
-your exam year. It then keeps a private copy of the criteria on your computer,
-so you only give the guide once per guide edition.
-
-Claude decides what fits the chat: the full report when you'll want to read
-and reflect on it, or just the council's marks and evidence when the grade is
-one step in something bigger (another agent calling it, a quick mark check).
-Force either with `--mode report` or `--mode packet`.
-
-## What you get
-
-A single HTML file next to your essay, `<essay> - grade report.html`:
-
-- **Feedback:** the predicted grade, a mark per criterion, what holds each
-  back, and comments highlighted on exact copies of your pages.
-- **Next steps:** a redraft plan in the order to do it, with a progress bar.
-  It points to where to work and what to think about; it never writes the
-  essay for you.
-- **Rubric:** the criteria from your guide, word for word, with your mark
-  highlighted.
-- **Examiners:** how each of the seven examiners marked it.
-- **Download PDF with annotations:** your essay with every comment attached
-  as a PDF comment, for any PDF reader.
-
-Numbered grades (1-7) and letter grades (A-E, for TOK, the Extended Essay
-and CP core components) are both supported.
-
-Examples: open `design/examples/report-v3.html` (strong essay),
-`report-v3-weak.html` (weak essay) and `report-v3-letter.html` (letter grade)
-in a browser. The essays and marks in them are invented.
+It checks the guide is official, matches your subject and covers your exam year. It then keeps a private copy of the criteria on your machine, so you give the guide once per edition.
 
 ## How it works
 
-```
-your guide ──► official? right subject? right exam year?  (scripts/guide.py)
-           ──► criteria copied word for word, checked against the guide, kept locally
-essay      ──► text + approximate word count
-           ──► requirements pre-check (does not mark)
-           ──► 7 examiners in parallel, blind to each other
-                 01 chief examiner     05 argument examiner
-                 02 moderator          06 subject examiner
-                 03 positive marker    07 boundary examiner
-                 04 evidence examiner
-           ──► quote check: every quotation must really be in the essay
-           ──► median per criterion  (scripts/aggregate.py)
-           ──► descriptor check: each mark must show its descriptor is met, ±1 at most
-           ──► overseer ──► report.json ──► HTML report + annotated PDF
-```
+<img src="assets/pipeline.svg" alt="Guide checked, 7 examiners, quote check, median, descriptor check, report" width="100%">
 
-Why this design:
+- **Seven roles, not seven copies.** A moderator who assumes over-marking, a positive marker, an evidence examiner, a boundary examiner who argues every mark up and down, and three more. Copies of one model share its biases; opposed roles don't.
+- **Odd number, median.** Every median is a whole mark. Nothing is rounded up.
+- **Two checks against AI leniency.** Marks that quote words the essay doesn't contain are thrown out, and each mark must show every part of its descriptor is met.
+- **Your guide, not memory.** Criteria change between editions. Reading them from your copy means the tool doesn't go out of date.
 
-- **Seven different roles, not seven copies.** Copies of one model share its
-  biases. Opposed lenses (a moderator who assumes over-marking, a positive
-  marker who credits what is there, a boundary examiner who argues each mark
-  up and down) widen the spread where the essay is genuinely borderline.
-- **An odd number** makes every median a whole mark, so nothing is rounded up.
-- **AI markers tend to be lenient.** Two checks push back without a blanket
-  penalty: the quote check rejects marks resting on words the essay does not
-  contain, and the descriptor check makes each mark prove that every part of
-  its descriptor is met.
-- **The guide is required** because criteria change between guide editions,
-  and a grade against the wrong criteria is worse than no grade. Reading it
-  from your guide means this tool never goes out of date.
+## What you get
+
+One HTML file next to your essay, with four tabs:
+
+| | |
+|---|---|
+| 🔵 **Feedback** | Predicted grade, a mark per criterion, comments highlighted on copies of your pages |
+| 🟡 **Next steps** | A redraft plan in order. It points where to work; it never writes the essay for you |
+| 🔴 **Rubric** | Your guide's criteria, word for word, with your mark highlighted |
+| 🟣 **Examiners** | How each of the seven marked it |
+
+Plus a PDF of your essay with every comment attached. Number (1–7) and letter (A–E) grades are both supported. Samples with invented essays: [`design/examples/`](design/examples/).
+
+If the grade is one step in something bigger (another agent calling it, a quick mark check), Claude can return just the council's marks and evidence instead. Force either with `--mode report` or `--mode packet`.
 
 ## Privacy and copyright
 
-- The scripts run on your computer and make no network requests.
-- The IB's criteria text is copyright of the International Baccalaureate
-  Organization. This repository contains none of it: it is read from your own
-  guide at run time and stored only in `criteria/local/`, which git ignores.
-- Your essay and report stay where you put them.
+- The scripts run locally and make no network requests. Your essay and report stay where you put them.
+- IB criteria are © International Baccalaureate Organization. None are in this repo: they're read from your guide at run time and kept in `criteria/local/`, which git ignores.
 
-## Layout
+## Limits
 
-```
-.claude/skills/ib-grader/
-  SKILL.md                 the instructions Claude follows (entry point)
-  council/                 shared rules, 7 examiner roles, pre-check, descriptor check, overseer
-  criteria/                structure hints per component (no IB text); local/ holds your guide's criteria
-  scripts/                 guide.py, verify_quotes.py, aggregate.py, wordcount.py,
-                           render_pages.py, annotate_pdf.py, build_report.py
-  templates/               report.html (the report), report-data.md (its data format)
-design/                    report design, samples and motion guidelines
-tools/make_template.py     rebuilds templates/report.html from the design sample
-calibration/               essays with known IB marks, to measure accuracy
-tests/                     python3 -m unittest discover tests
-```
-
-## Known limitations
-
-- **Accuracy against real IB marks is unknown** until the calibration set has
-  essays in it. If you have marked essays you can share, see
-  `calibration/README.md`.
-- Word counts are approximate; the IB excludes some material.
-- Text extraction can miss images, graphs and equations, which matters for
-  science and maths IAs. The skill says when it might have.
-- Grade boundaries change every session and are not included. Without them
-  the report shows the total mark and a grade only if you supply boundaries.
+- **Accuracy against real IB marks is unknown** until [`calibration/`](calibration/README.md) has marked essays in it.
+- **Built for Claude Code.** The seven examiners run as parallel sub-agents. In the Claude app that may not be available, and the skill hasn't been tested there.
+- Word counts are approximate. Text extraction can miss images, graphs and equations, which matters for science and maths IAs.
+- Grade boundaries change every session and aren't included.
 - A full run is ten agent calls, each reading the whole essay.
 
-## Trademarks
+<details>
+<summary><b>Repo layout</b></summary>
 
-Not affiliated with or endorsed by Anthropic or the International
-Baccalaureate Organization. "Claude" is a trademark of Anthropic, PBC.
-"International Baccalaureate" and "IB" are trademarks of the International
-Baccalaureate Organization.
+```
+.claude/skills/ib-grader/   the skill: SKILL.md, council/, criteria/, scripts/, templates/
+dist/ib-grader.skill        the same folder, zipped (rebuilt on every push to main)
+design/                     report design and samples
+tools/                      build_skill.py, make_template.py
+calibration/                essays with known marks, for measuring accuracy
+tests/                      python3 -m unittest discover tests
+```
+
+</details>
+
+<sub>"Claude" is a trademark of Anthropic, PBC. "International Baccalaureate" and "IB" are trademarks of the International Baccalaureate Organization.</sub>
